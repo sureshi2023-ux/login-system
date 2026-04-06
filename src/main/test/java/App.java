@@ -1,16 +1,34 @@
-public class App {
+package com.example;
 
-    public static int add(int a, int b) {
-        return a + b;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+class LoginServiceTest {
+
+    LoginService loginService = new LoginService();
+
+    @Test
+    void testValidLogin() {
+        assertTrue(loginService.login("admin", "1234"));
     }
 
-    public static int sub(int a, int b) {
-        return a - b;
+    @Test
+    void testInvalidUsername() {
+        assertFalse(loginService.login("user", "1234"));
     }
 
-    public static void main(String[] args) {
-        System.out.println("Calculator App Running...");
-        System.out.println("2 + 3 = " + add(2, 3));
-        System.out.println("5 - 2 = " + sub(5, 2));
+    @Test
+    void testInvalidPassword() {
+        assertFalse(loginService.login("admin", "wrong"));
+    }
+
+    @Test
+    void testBothInvalid() {
+        assertFalse(loginService.login("user", "wrong"));
+    }
+
+    @Test
+    void testNullValues() {
+        assertFalse(loginService.login(null, null));
     }
 }
